@@ -6,6 +6,15 @@ authors:
   - family-names: Gunuganti
     given-names: Sai Arun
 version: 1.0.0
+date-released: '2026-12-15'
+doi: 10.5281/zenodo.25254940
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25254940
+    description: Version 1.0.0
+  - type: doi
+    value: 10.5281/zenodo.25254939
+    description: All versions
 url: https://github.com/saiarung27/branch-number-4
 repository-code: https://github.com/saiarung27/branch-number-4
 abstract: >-
@@ -22,3 +31,15 @@ keywords:
   - Griesmer bound
   - Hadamard codes
   - Lean 4
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Gunuganti
+      given-names: Sai Arun
+  title: Systematic codes below the Griesmer bound at distance 9 and 10
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25254940
+  url: https://zenodo.org/records/25254940
