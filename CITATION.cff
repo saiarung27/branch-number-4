@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: Please cite the archived research note when referring to this proof.
+title: Systematic codes below the Griesmer bound at distance 9 and 10, and two maximal differential branch numbers
+type: software
+authors:
+  - family-names: Gunuganti
+    given-names: Sai Arun
+version: 1.0.0
+url: https://github.com/saiarung27/branch-number-4
+repository-code: https://github.com/saiarung27/branch-number-4
+abstract: >-
+  AI-assisted construction and Lean verification. A Hadamard code of order 20
+  plus one extra word gives a binary systematic code with 16 codewords, length
+  19 and minimum distance 10, and length 18 with distance 9, one shorter than
+  the Griesmer bound in each case. Equivalently, the maximal differential branch
+  numbers of maps from 4 to 14 and from 4 to 15 bits are 9 and 10. Priority
+  remains uncleared.
+keywords:
+  - differential branch number
+  - systematic codes
+  - Griesmer bound
+  - Hadamard codes
+  - Lean 4

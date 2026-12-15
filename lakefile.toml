@@ -1,0 +1,6 @@
+name = "branchnumber4"
+version = "1.0.0"
+defaultTargets = ["Branch"]
+
+[[lean_lib]]
+name = "Branch"

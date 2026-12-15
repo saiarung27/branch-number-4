@@ -1,0 +1,68 @@
+# Verified run, 2026-12-15T20:49Z, Linux x86_64, Python 3.13.18
+$ lake build
+✔ [2/9] Built Branch.Spec
+✔ [3/9] Built Branch.Witness
+✔ [4/9] Built Branch.Bound
+✔ [5/9] Built Branch.Extension
+✔ [6/9] Built Branch.Hadamard
+✔ [7/9] Built Branch.Main
+ℹ [8/9] Built Branch
+info: ././././Branch.lean:5:0: 'Branch.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Branch.lean:6:0: 'Branch.second_witness' depends on axioms: [propext]
+info: ././././Branch.lean:7:0: 'Branch.inputs_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Branch.lean:8:0: 'Branch.rows_equidistant' depends on axioms: [propext]
+info: ././././Branch.lean:9:0: 'Branch.base_words_are_rows' depends on axioms: [propext, Quot.sound]
+info: ././././Branch.lean:10:0: 'Branch.systematic' depends on axioms: [propext]
+Build completed successfully.
+$ lake env bash audit/verify.sh
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking the frozen statement file
+Branch/Spec.lean: OK
+Checking Branch.Spec
+Checking Branch.Bound
+Checking Branch.Extension
+Checking Branch.Hadamard
+Checking Branch.Witness
+Checking Branch.Main
+'Branch.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Branch.second_witness' depends on axioms: [propext]
+'Branch.inputs_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Branch.rows_equidistant' depends on axioms: [propext]
+'Branch.base_words_are_rows' depends on axioms: [propext, Quot.sound]
+'Branch.systematic' depends on axioms: [propext]
+Kernel replay: Branch.Spec / 15 declarations
+Kernel replay: Branch.Bound / 27 declarations
+Kernel replay: Branch.Extension / 10 declarations
+Kernel replay: Branch.Hadamard / 21 declarations
+Kernel replay: Branch.Witness / 7 declarations
+Kernel replay: Branch.Main / 30 declarations
+Kernel replay: Branch / 0 declarations
+Kernel replay complete: 110 declarations.
+PASS 20 rows of length 19
+PASS rows pairwise at distance 10
+PASS restored 20x20 matrix satisfies H H^T = 20 I
+PASS codewords are systematic on the four low bits
+PASS exactly one codeword (71188, input 4) is not a row
+PASS Hadamard construction: DBN of 4 -> 15 bits is 10
+PASS Hadamard construction: DBN of 4 -> 14 bits is 9
+PASS second witness: DBN of 4 -> 15 bits is 10
+PASS second witness: DBN of 4 -> 14 bits is 9
+PASS Plotkin: r <= 9 at n = 14 and r <= 10 at n = 15
+PASS no distance-10 code of length 18, hence none of distance 9 at length 17
+PASS Griesmer bound: 19 for d = 9, 20 for d = 10
+PASS the two codes have different distance distributions
+PASS control: flipping one output bit of the extra word breaks distance 10
+PASS control: damaging the second witness breaks distance 9
+ALL PYTHON CHECKS PASSED
+Mutation tests
+  accepted, as required: unchanged copy (control)
+  rejected by Lean, in Branch.Hadamard, as required: extra word with one output bit flipped (71188 -> 70164)
+  rejected by Lean, in Branch.Hadamard, as required: one Hadamard row changed in its lowest bit
+  rejected by Lean, in Branch.Witness, as required: second witness damaged (511 -> 0)
+  rejected by Lean, in Branch.Bound, as required: per-column bound tightened from 128 to 127
+  rejected by Lean, in Branch.Main, as required: planted claim: branch number 11 at 15 output bits
+  rejected by Lean, in Branch.Main, as required: planted claim: distance 9 at length 17
+  rejected by Lean, in Branch.Main, as required: planted claim: maximum 10 at 14 output bits
+  rejected by checksum guard, as required: statement file weakened (Maximum 14 9 -> Maximum 14 8)
+All mutation tests behaved as required.
+ALL CHECKS PASSED
