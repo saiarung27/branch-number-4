@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: Please cite the archived research note when referring to this proof.
-title: Systematic codes below the Griesmer bound at distance 9 and 10, and two maximal differential branch numbers
+title: Systematic codes below the Griesmer bound at distance 9 and 10
 type: software
 authors:
   - family-names: Gunuganti
@@ -13,8 +13,9 @@ abstract: >-
   plus one extra word gives a binary systematic code with 16 codewords, length
   19 and minimum distance 10, and length 18 with distance 9, one shorter than
   the Griesmer bound in each case. Equivalently, the maximal differential branch
-  numbers of maps from 4 to 14 and from 4 to 15 bits are 9 and 10. Priority
-  remains uncleared.
+  numbers of maps from 4 to 14 and from 4 to 15 bits are 9 and 10. The linear
+  branch numbers in the same table entries remain open. Priority remains
+  uncleared.
 keywords:
   - differential branch number
   - systematic codes
