@@ -19,14 +19,14 @@ In cryptographic terms, a map from 4 bits to 15 bits can have differential branc
 | Shortest systematic code, 16 words, distance 9 | open (Guerrini–Meneghetti–Sala, case r = 3) | **18**, Griesmer gives 19 |
 | Shortest systematic code, 16 words, distance 10 | open (same case) | **19**, Griesmer gives 20 |
 
-Guerrini, Meneghetti and Sala showed that systematic codes can fall below the Griesmer bound at larger distances. They left distances 9 and 10 open. Their own length-19 example with distance 10 is not systematic. Alderson (2026) showed that no binary code of size 2^k with distance at most 8 falls below the bound. So distance 9 is the first place this can happen, and it does.
+Guerrini, Meneghetti and Sala showed that systematic codes can fall below the Griesmer bound at larger distances. They left distances 9 and 10 open. An earlier length-19 example with distance 10 by Bellini, Guerrini, Meneghetti and Sala is not systematic. Alderson (2026) showed that no binary code of size 2^k with distance at most 8 falls below the bound. So distance 9 is the first place this can happen, and it does.
 
 ## Follow the argument
 
 1. **Count pairs.** Sum the distance over all 240 ordered pairs of distinct codewords. Each coordinate splits the 16 codewords into `a` ones and `16 − a` zeros and adds `2a(16 − a) ≤ 128`. Distance `r` at length `L` forces `240r ≤ 128L`.
 2. **Read off the bounds.** Length 18 allows at most 9, and length 19 at most 10. Distance 10 needs length at least 19. Adding a parity bit turns distance 9 at length `L` into distance 10 at length `L + 1`, so distance 9 needs length at least 18.
 3. **Start from a Hadamard code.** The 20 rows of a normalized order-20 Hadamard matrix, minus the constant column, are 20 words of length 19 at pairwise distance exactly 10.
-4. **Make it systematic.** On the four low coordinates, 15 rows show 15 different patterns. One extra word, `71188`, supplies the missing pattern `0100` and stays at distance at least 10 from the others.
+4. **Make it systematic.** On the four low coordinates the 20 rows show 15 different patterns, and `0100` never occurs. Keep one row per pattern. One extra word, `71188`, supplies `0100` and stays at distance at least 10 from the others.
 5. **Puncture.** Deleting the top coordinate gives distance 9 at length 18.
 
 ## Exact statement

@@ -22,7 +22,7 @@ Let $C$ have 16 codewords of length $L$ and minimum distance $r$. Summing the di
 
 Take a Hadamard matrix of order 20 with a constant first column and write $+1\mapsto0$, $-1\mapsto1$. Deleting the first column leaves 20 binary words of length 19, pairwise at distance exactly 10. The table `rows` in [Hadamard.lean](../Branch/Hadamard.lean) is one such set.
 
-On the four low coordinates, 15 of these rows show 15 different patterns. Only $0100$ (input 4) is missing. Add the word $w^\ast=71188$. Its low bits are $0100$, and its distances to the 15 rows are 10 (twelve times), 12 (twice) and 14 (once). The 16 words
+On the four low coordinates the 20 rows show 15 different patterns, and $0100$ (input 4) never occurs. Keep one row for each pattern that occurs and add the word $w^\ast=71188$. Its low bits are $0100$, and its distances to the 15 rows are 10 (twelve times), 12 (twice) and 14 (once). The 16 words
 
 | input | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -41,5 +41,5 @@ A second, inequivalent witness found by a SAT search is also verified ([Witness.
 ## What this settles and what it does not
 
 * Table 1 of Canteaut and Rasoolzadeh (ePrint 2026/3157) gives the intervals 8–9 and 9–10 for these two cases. The theorem fixes the differential values $\mathrm{MDBN}(4,14)=9$ and $\mathrm{MDBN}(4,15)=10$. The linear values $\mathrm{MLBN}(14,4)$ and $\mathrm{MLBN}(15,4)$ in the same cells are not addressed and remain open.
-* Guerrini, Meneghetti and Sala left open whether systematic codes of distance 9 or 10 can violate the Griesmer bound (the case $r=3$ of their Theorem 38). For dimension 4 both do. Their Example 1 is a nonsystematic $(19,16,10)$ code. The construction above is systematic.
+* Guerrini, Meneghetti and Sala left open whether systematic codes of distance 9 or 10 can violate the Griesmer bound (the case $r=3$ of their Theorem 38). For dimension 4 both do. The $(19,16,10)$ code in Example 1 of Bellini, Guerrini, Meneghetti and Sala is not systematic. The construction above is systematic.
 * Alderson (arXiv 2604.03784) shows that every binary code of size $2^k$ with $d\le8$ meets the Griesmer bound. So $d=9$ is the first distance at which a systematic code can fall below it, and at $k=4$ it does.
