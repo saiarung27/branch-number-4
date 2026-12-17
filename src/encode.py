@@ -121,7 +121,8 @@ def set_orbit_reps(n: int, size: int, group: list[tuple[int, ...]]) -> list[tupl
 
 
 def encode(n: int, d: int, k: int, group: list[tuple[int, ...]] | None = None,
-           zero: bool = False, lex: bool = False, max_size: int | None = None):
+           zero: bool = False, lex: bool = False, max_size: int | None = None,
+           lex_all: bool = False, maxdeg0: bool = False):
     """Return (cnf, concept_var) where concept_var[c] is the variable of concept c."""
     if group is None:
         group = [tuple(range(n))]
@@ -197,11 +198,36 @@ def encode(n: int, d: int, k: int, group: list[tuple[int, ...]] | None = None,
     if zero:
         cnf.add([concept_var[0]])
 
+    if maxdeg0:
+        # The zero concept has maximum degree in the one-inclusion graph of C.
+        # Sound with `zero` (flip by a max-degree concept) and with `lex`
+        # (point permutations fix 0 and preserve degrees).
+        if not (trivial and zero):
+            raise ValueError("maxdeg0 needs the trivial group and zero")
+        from pysat.card import ITotalizer
+        top = cnf.nvars
+        neg0 = ITotalizer(lits=[-concept_var[1 << i] for i in range(n)], ubound=n, top_id=top)
+        for cl in neg0.cnf.clauses:
+            cnf.add(cl)
+        top = max(top, neg0.top_id)
+        for c in range(1, N):
+            tot = ITotalizer(lits=[concept_var[c ^ (1 << i)] for i in range(n)], ubound=n, top_id=top)
+            for cl in tot.cnf.clauses:
+                cnf.add(cl)
+            top = max(top, tot.top_id)
+            # deg(c) >= t+1 (tot.rhs[t])  and  c in C  ->  deg(0) >= t+1, i.e. not (#false0 >= n-t)
+            for t in range(n):
+                j = n - t - 1
+                cnf.add([-concept_var[c], -tot.rhs[t], -neg0.rhs[j]])
+        cnf.nvars = top
+
     if lex:
         order = list(range(N))  # variable order: concepts by integer value
-        for i in range(n - 1):
+        swaps = [(i, j) for i in range(n) for j in range(i + 1, n)] if lex_all else \
+                [(i, i + 1) for i in range(n - 1)]
+        for i, j in swaps:
             perm = list(range(n))
-            perm[i], perm[i + 1] = perm[i + 1], perm[i]
+            perm[i], perm[j] = perm[j], perm[i]
             perm = tuple(perm)
             pairs = [(concept_var[c], concept_var[perm_concept(c, perm)]) for c in order]
             pairs = [(a, b) for a, b in pairs if a != b]

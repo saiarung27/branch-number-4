@@ -33,6 +33,8 @@ def main():
     ap.add_argument("--group", default="trivial")
     ap.add_argument("--zero", action="store_true")
     ap.add_argument("--lex", action="store_true")
+    ap.add_argument("--lex-all", action="store_true", help="lex-leader for all transpositions")
+    ap.add_argument("--maxdeg0", action="store_true", help="zero concept has maximum degree")
     ap.add_argument("--max-size", type=int, default=None)
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--proof", action="store_true", help="write a DRAT proof (UNSAT certificate)")
@@ -53,10 +55,10 @@ def main():
         group = dihedral_group(n)
 
     tag = f"n{n}_d{args.d}_k{args.k}_{args.group}" + ("_zero" if args.zero else "") + \
-          ("_lex" if args.lex else "") + (f"_max{args.max_size}" if args.max_size else "")
+          ("_lex" if args.lex else "") + ("all" if args.lex_all else "") + ("_maxdeg0" if args.maxdeg0 else "") + (f"_max{args.max_size}" if args.max_size else "")
     t0 = time.time()
     cnf, cvar = encode(n, args.d, args.k, group=group, zero=args.zero, lex=args.lex,
-                       max_size=args.max_size)
+                       max_size=args.max_size, lex_all=args.lex_all, maxdeg0=args.maxdeg0)
     t_enc = time.time() - t0
     os.makedirs(os.path.join(ROOT, "cnf"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
