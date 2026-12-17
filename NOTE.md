@@ -73,6 +73,18 @@ P = C^{{0,1}}_{00}. So the inclusion-minimal argument cannot be pushed below
 k = 5, while the minimum-size choice is consistent with the conjecture
 **L(2) ⇒ P(2) ⇒ RTD ≤ 3**.
 
+**Cores and a caveat.** Minimal unsatisfiable cores of the L(2) instances on 5 and
+6 points (`explore/core_parts.py`, `logs/core_parts.log`) use only the size
+constraints of parts over pairs *disjoint from Y* (the four Z-parts, and on 6 points
+some parts over {z, w}). Indeed the variant "L'(2)" that keeps only those
+constraints also holds for n ≤ 7. But these small cases lean on the
+Sauer–Shelah room: if P shatters Z then every Z-part has ≥ |P| ≥ 4 concepts, so
+|C| ≥ 16, while |C| ≤ 1 + n + C(n,2) (= 16, 22, 29, 37, 46 for n = 5..9). A
+counterexample to P(2), L(2) or RTD ≤ 3 may simply need more room than 8 or 9
+points give, so the small-n evidence is weaker than it looks. The symmetric
+searches (rotation-invariant classes up to 14 points) are the main evidence at
+larger n.
+
 A weighted local relaxation of L(2) (project onto s points, keep the part-size
 inequalities and VCD ≤ 2 of the support; `explore/weighted_local.py`, z3) is
 feasible for every s, so L(2) cannot be proved by looking at a bounded number of

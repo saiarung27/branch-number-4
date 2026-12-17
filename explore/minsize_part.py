@@ -18,7 +18,7 @@ from pysat.card import ITotalizer  # noqa: E402
 KISSAT = os.environ.get("KISSAT", "/home/claude/tools/kissat")
 
 
-def build(n, k=2, vc=True):
+def build(n, k=2, vc=True, disjoint_only=False):
     cnf = CNF()
     N = 1 << n
     x = [cnf.new() for _ in range(N)]
@@ -45,6 +45,8 @@ def build(n, k=2, vc=True):
         for bp in range(1 << k):
             if Yp == Y and bp == 0:
                 continue
+            if disjoint_only and set(Yp) & set(Y):
+                continue
             M = [c for c in range(N) if restrict(c, Yp) == bp]
             nonempty = cnf.nvars = max(cnf.nvars, top) + 1
             top = nonempty
@@ -68,8 +70,9 @@ if __name__ == "__main__":
     k = int(sys.argv[2]) if len(sys.argv) > 2 else 2
     n0 = int(sys.argv[3]) if len(sys.argv) > 3 else k + 2
     for n in range(n0, int(sys.argv[1]) + 1):
-        cnf, x = build(n, k)
-        path = f"/tmp/minsize_part_n{n}_k{k}.cnf"
+        dis = os.environ.get("DISJOINT_ONLY") == "1"
+        cnf, x = build(n, k, disjoint_only=dis)
+        path = f"/tmp/minsize_part_n{n}_k{k}{'_dis' if dis else ''}.cnf"
         cnf.write(path)
         out = subprocess.run([KISSAT, "-q", "--time=" + os.environ.get("TIMEOUT", "900") + "", path], capture_output=True, text=True).stdout
         st = [l[2:] for l in out.splitlines() if l.startswith("s ")]
