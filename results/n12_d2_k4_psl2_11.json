@@ -1,0 +1,16 @@
+{
+ "tag": "n12_d2_k4_psl2_11",
+ "n": 12,
+ "d": 2,
+ "k": 4,
+ "group": "psl2_11",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 8214,
+ "clauses": 20466,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 900,
+ "solve_s": 0.0,
+ "status": "UNSATISFIABLE"
+}

@@ -116,3 +116,35 @@ def register():
 
 
 register()
+
+
+def psl2_prime(q):
+    """PSL(2,q) on the projective line (points 0..q-1, infinity = q), q prime."""
+    inf = q
+    t = tuple(list((x + 1) % q for x in range(q)) + [inf])
+    inv = {x: pow(x, q - 2, q) for x in range(1, q)}
+    s = [0] * (q + 1)
+    for x in range(q + 1):
+        if x == inf:
+            s[x] = 0
+        elif x == 0:
+            s[x] = inf
+        else:
+            s[x] = (-inv[x]) % q
+    return [t, tuple(s)]
+
+
+def register_large():
+    for q in (11, 13, 17):
+        LIBRARY[f"psl2_{q}"] = (q + 1, psl2_prime(q))
+    for p, g in ((17, 3), (19, 2)):
+        LIBRARY[f"agl1_{p}_full"] = (p, affine_prime(p, g))
+        LIBRARY[f"agl1_{p}_half"] = (p, affine_prime(p, (g * g) % p))
+    LIBRARY["cyclic17_x2"] = (17, affine_prime(17, 2))   # Z17 x| <2> (order 17*8)
+    LIBRARY["cyclic15_x2"] = (15, [tuple((i + 1) % 15 for i in range(15)),
+                                    tuple((2 * i) % 15 for i in range(15))])
+    LIBRARY["cyclic16_x3"] = (16, [tuple((i + 1) % 16 for i in range(16)),
+                                    tuple((3 * i) % 16 for i in range(16))])
+
+
+register_large()
