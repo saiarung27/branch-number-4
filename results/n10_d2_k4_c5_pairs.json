@@ -1,0 +1,16 @@
+{
+ "tag": "n10_d2_k4_c5_pairs",
+ "n": 10,
+ "d": 2,
+ "k": 4,
+ "group": "c5_pairs",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 49360,
+ "clauses": 122521,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 600,
+ "solve_s": 12.1,
+ "status": "UNSATISFIABLE"
+}

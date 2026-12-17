@@ -1,0 +1,17 @@
+[n10_d2_k4_s5_pairs] vars=8226 clauses=20421 encode=0.0s
+{
+ "tag": "n10_d2_k4_s5_pairs",
+ "n": 10,
+ "d": 2,
+ "k": 4,
+ "group": "s5_pairs",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 8226,
+ "clauses": 20421,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 600,
+ "solve_s": 0.0,
+ "status": "UNSATISFIABLE"
+}

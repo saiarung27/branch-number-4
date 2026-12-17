@@ -1,0 +1,17 @@
+[n11_d2_k4_cyc10fix1] vars=69848 clauses=173826 encode=0.1s
+{
+ "tag": "n11_d2_k4_cyc10fix1",
+ "n": 11,
+ "d": 2,
+ "k": 4,
+ "group": "cyc10fix1",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 69848,
+ "clauses": 173826,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 600,
+ "solve_s": 1.1,
+ "status": "UNSATISFIABLE"
+}

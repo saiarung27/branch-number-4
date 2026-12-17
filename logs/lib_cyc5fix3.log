@@ -1,0 +1,17 @@
+[n8_d2_k4_cyc5fix3] vars=6208 clauses=15181 encode=0.0s
+{
+ "tag": "n8_d2_k4_cyc5fix3",
+ "n": 8,
+ "d": 2,
+ "k": 4,
+ "group": "cyc5fix3",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 6208,
+ "clauses": 15181,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 600,
+ "solve_s": 0.1,
+ "status": "UNSATISFIABLE"
+}

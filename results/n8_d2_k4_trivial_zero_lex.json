@@ -1,0 +1,16 @@
+{
+ "tag": "n8_d2_k4_trivial_zero_lex",
+ "n": 8,
+ "d": 2,
+ "k": 4,
+ "group": "trivial",
+ "zero": true,
+ "lex": true,
+ "max_size": null,
+ "vars": 29817,
+ "clauses": 73516,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 12600,
+ "solve_s": 371.9,
+ "status": "UNSATISFIABLE"
+}

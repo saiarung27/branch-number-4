@@ -1,0 +1,16 @@
+{
+ "tag": "n8_d2_k4_bicyclic4",
+ "n": 8,
+ "d": 2,
+ "k": 4,
+ "group": "bicyclic4",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 7238,
+ "clauses": 17711,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 600,
+ "solve_s": 0.2,
+ "status": "UNSATISFIABLE"
+}

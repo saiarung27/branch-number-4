@@ -1,0 +1,17 @@
+[n11_d2_k4_agl1_11_order55] vars=12332 clauses=30676 encode=0.0s
+{
+ "tag": "n11_d2_k4_agl1_11_order55",
+ "n": 11,
+ "d": 2,
+ "k": 4,
+ "group": "agl1_11_order55",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 12332,
+ "clauses": 30676,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 600,
+ "solve_s": 0.0,
+ "status": "UNSATISFIABLE"
+}

@@ -1,0 +1,17 @@
+[n9_d2_k4_torus3x3] vars=12352 clauses=30541 encode=0.0s
+{
+ "tag": "n9_d2_k4_torus3x3",
+ "n": 9,
+ "d": 2,
+ "k": 4,
+ "group": "torus3x3",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 12352,
+ "clauses": 30541,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 600,
+ "solve_s": 0.1,
+ "status": "UNSATISFIABLE"
+}

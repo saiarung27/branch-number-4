@@ -1,0 +1,16 @@
+{
+ "tag": "n9_d2_k4_cyc7fix2",
+ "n": 9,
+ "d": 2,
+ "k": 4,
+ "group": "cyc7fix2",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 12368,
+ "clauses": 30541,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 600,
+ "solve_s": 0.1,
+ "status": "UNSATISFIABLE"
+}

@@ -1,0 +1,16 @@
+{
+ "tag": "n8_d2_k4_xor8",
+ "n": 8,
+ "d": 2,
+ "k": 4,
+ "group": "xor8",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 3630,
+ "clauses": 8856,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 600,
+ "solve_s": 0.0,
+ "status": "UNSATISFIABLE"
+}
