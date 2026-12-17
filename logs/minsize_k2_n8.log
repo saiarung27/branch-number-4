@@ -1,0 +1,2 @@
+k=2 n=8: UNSATISFIABLE
+# kissat 4.0.5, about 25 CPU-minutes (shared machine). Instance: explore/minsize_part.py build(8, 2).
