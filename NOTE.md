@@ -51,7 +51,7 @@ logs are in this repository (`src/`, `explore/`, `results/`, `logs/`).
 
 | statement | checked for | result |
 |---|---|---|
-| no class with VCD ≤ 2 and TD_min ≥ 4 (⇔ RTD ≤ 3 for VCD-2 classes) | all classes on ≤ 8 points | holds (n = 8 is new; Chen–Cheng–Tang checked n ≤ 7) |
+| no class with VCD ≤ 2 and TD_min ≥ 4 (⇔ RTD ≤ 3 for VCD-2 classes) | all classes on ≤ 8 points | holds (n = 8 is new; Chen–Cheng–Tang checked n ≤ 7). Confirmed a second way: L(2) on 8 points (different encoding) + the Lemma |
 | same | all classes on 9 points | **partial**: the cubes with deg(0) ∈ {6,7,8,9} are UNSAT (zero concept of maximum degree in the one-inclusion graph); cubes 0–5 were not finished |
 | same | classes invariant under Z_n (n ≤ 14), 40+ other permutation groups (n ≤ 12), and Z_13⋊Z_3 and Z_13⋊Z_4 inside AGL(1,13) (13), PSL(2,13) (14), S_6 on pairs and Z_15⋊Z_4 (15), AGL(4,2) and Z_16⋊Z_4 (16), AGL(1,17) and Z_17⋊Z_8 (17), PSL(2,17) (18) | holds |
 | P(2) | all classes on ≤ 7 points | holds |
@@ -82,7 +82,7 @@ Sauer–Shelah room: if P shatters Z then every Z-part has ≥ |P| ≥ 4 concept
 |C| ≥ 16, while |C| ≤ 1 + n + C(n,2) (= 16, 22, 29, 37, 46 for n = 5..9). A
 counterexample to P(2), L(2) or RTD ≤ 3 may simply need more room than 8 or 9
 points give, so the small-n evidence is weaker than it looks. The symmetric
-searches (rotation-invariant classes up to 14 points) are the main evidence at
+searches (group-invariant classes up to 18 points) are the main evidence at
 larger n.
 
 A weighted local relaxation of L(2) (project onto s points, keep the part-size
@@ -109,5 +109,7 @@ Not yet done: independent checking of the UNSAT answers via DRAT proofs.
 
 * A proof of P(2) (or directly of TD_min ≤ 3 for VCD-2 classes): the answer would
   be **3**.
-* Or a VCD-2 class with TD_min ≥ 4, which by the table above needs at least 9
-  (possibly 10) points and no rotational symmetry: the answer would then be 4, 5 or 6.
+* Or a VCD-2 class with TD_min ≥ 4. By the table above it needs at least 9 points
+  (on exactly 9 points its one-inclusion graph would have maximum degree ≤ 5) and
+  cannot be invariant under any of the groups listed; the answer would then be
+  4, 5 or 6.
