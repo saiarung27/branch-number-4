@@ -1,0 +1,20 @@
+$ python3 explore/core_parts.py 5
+n=5: minimal core uses 4 part constraints
+  pair ['z1', 'z2'] pattern 00
+  pair ['z1', 'z2'] pattern 10
+  pair ['z1', 'z2'] pattern 01
+  pair ['z1', 'z2'] pattern 11
+$ python3 explore/core_parts.py 6
+n=6: minimal core uses 9 part constraints
+  pair ['z1', 'z2'] pattern 00
+  pair ['z1', 'z2'] pattern 10
+  pair ['z1', 'z2'] pattern 01
+  pair ['z1', 'z2'] pattern 11
+  pair ['z1', 'w2'] pattern 10
+  pair ['z1', 'w2'] pattern 11
+  pair ['z2', 'w2'] pattern 10
+  pair ['z2', 'w2'] pattern 01
+  pair ['z2', 'w2'] pattern 11
+# On 5 points the contradiction needs only the four Z-parts (plus VC <= 2 and the
+# Sauer-Shelah room on 5 points: |C| <= 16 forces m = 4, |C| = 16). On 6 points it
+# also needs parts over pairs {z, w}. Parts over pairs meeting Y are never needed.
