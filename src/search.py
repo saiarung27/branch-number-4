@@ -27,20 +27,27 @@ KISSAT = os.environ.get("KISSAT", "/home/claude/tools/kissat")
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, required=True)
+    ap.add_argument("--n", type=int, default=0)
     ap.add_argument("--d", type=int, default=2)
     ap.add_argument("--k", type=int, default=4)
-    ap.add_argument("--group", choices=["trivial", "cyclic", "dihedral"], default="trivial")
+    ap.add_argument("--group", default="trivial")
     ap.add_argument("--zero", action="store_true")
     ap.add_argument("--lex", action="store_true")
     ap.add_argument("--max-size", type=int, default=None)
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--proof", action="store_true", help="write a DRAT proof (UNSAT certificate)")
+    ap.add_argument("--lib", default=None, help="group from src/groups.py LIBRARY (sets n)")
     args = ap.parse_args()
 
     n = args.n
     group = None
-    if args.group == "cyclic":
+    if args.lib:
+        from encode import group_closure
+        from groups import LIBRARY
+        n, gens = LIBRARY[args.lib]
+        group = gens  # encoder closes orbits under generators
+        args.group = args.lib
+    elif args.group == "cyclic":
         group = cyclic_group(n)
     elif args.group == "dihedral":
         group = dihedral_group(n)

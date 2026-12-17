@@ -1,1 +1,17 @@
 [n13_d2_k4_cyclic] vars=361080 clauses=900791 encode=0.7s
+{
+ "tag": "n13_d2_k4_cyclic",
+ "n": 13,
+ "d": 2,
+ "k": 4,
+ "group": "cyclic",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 361080,
+ "clauses": 900791,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 1500,
+ "solve_s": 22.7,
+ "status": "UNSATISFIABLE"
+}

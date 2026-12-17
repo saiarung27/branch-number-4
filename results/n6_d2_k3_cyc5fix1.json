@@ -1,0 +1,43 @@
+{
+ "tag": "n6_d2_k3_cyc5fix1",
+ "n": 6,
+ "d": 2,
+ "k": 3,
+ "group": "cyc5fix1",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 420,
+ "clauses": 1005,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 100,
+ "solve_s": 0.0,
+ "status": "SATISFIABLE",
+ "class": [
+  "101001",
+  "111001",
+  "100101",
+  "010101",
+  "011101",
+  "010011",
+  "110011",
+  "001011",
+  "100111",
+  "001111"
+ ],
+ "check": {
+  "n": 6,
+  "size": 10,
+  "vc_dimension": 2,
+  "td_min": 3,
+  "td_max": 3,
+  "rtd": 3,
+  "rtd_layers": [
+   [
+    3,
+    10
+   ]
+  ]
+ },
+ "verified": true
+}

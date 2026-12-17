@@ -101,14 +101,22 @@ class CNF:
 
 
 def set_orbit_reps(n: int, size: int, group: list[tuple[int, ...]]) -> list[tuple[int, ...]]:
+    """Orbit representatives of `size`-subsets; `group` may be generators only (BFS closure)."""
     seen = set()
     reps = []
     for s in itertools.combinations(range(n), size):
         if s in seen:
             continue
         reps.append(s)
-        for g in group:
-            seen.add(tuple(sorted(g[i] for i in s)))
+        seen.add(s)
+        stack = [s]
+        while stack:
+            t = stack.pop()
+            for g in group:
+                u = tuple(sorted(g[i] for i in t))
+                if u not in seen:
+                    seen.add(u)
+                    stack.append(u)
     return reps
 
 
@@ -117,7 +125,9 @@ def encode(n: int, d: int, k: int, group: list[tuple[int, ...]] | None = None,
     """Return (cnf, concept_var) where concept_var[c] is the variable of concept c."""
     if group is None:
         group = [tuple(range(n))]
-    trivial = len(group) == 1
+    ident = tuple(range(n))
+    group = [g for g in group if g != ident] or [ident]
+    trivial = group == [ident]
     if (zero or lex) and not trivial:
         raise ValueError("symmetry breaking is only implemented for the trivial group")
     if k - 1 > n:
@@ -132,8 +142,15 @@ def encode(n: int, d: int, k: int, group: list[tuple[int, ...]] | None = None,
             continue
         v = cnf.new()
         orbit_reps.append(c)
-        for g in group:
-            concept_var[perm_concept(c, g)] = v
+        concept_var[c] = v
+        stack = [c]
+        while stack:  # BFS closure under the given permutations (generators suffice)
+            e = stack.pop()
+            for g in group:
+                f = perm_concept(e, g)
+                if not concept_var[f]:
+                    concept_var[f] = v
+                    stack.append(f)
 
     # nonempty
     cnf.add(sorted(set(concept_var)))

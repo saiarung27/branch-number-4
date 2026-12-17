@@ -10,7 +10,7 @@
  "vars": 144,
  "clauses": 307,
  "solver": "kissat 4.0.5",
- "timeout_s": 600,
+ "timeout_s": 100,
  "solve_s": 0.0,
  "status": "SATISFIABLE",
  "class": [
