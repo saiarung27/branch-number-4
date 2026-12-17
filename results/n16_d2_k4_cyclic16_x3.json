@@ -1,0 +1,16 @@
+{
+ "tag": "n16_d2_k4_cyclic16_x3",
+ "n": 16,
+ "d": 2,
+ "k": 4,
+ "group": "cyclic16_x3",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 1705127,
+ "clauses": 4259646,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 900,
+ "solve_s": 46.9,
+ "status": "UNSATISFIABLE"
+}

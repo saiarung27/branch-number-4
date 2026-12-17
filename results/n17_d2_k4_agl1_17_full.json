@@ -1,0 +1,16 @@
+{
+ "tag": "n17_d2_k4_agl1_17_full",
+ "n": 17,
+ "d": 2,
+ "k": 4,
+ "group": "agl1_17_full",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 786954,
+ "clauses": 1966036,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 900,
+ "solve_s": 105.1,
+ "status": "UNSATISFIABLE"
+}

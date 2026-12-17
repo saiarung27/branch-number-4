@@ -2,3 +2,5 @@ cube_9 exit=20 secs=121
 cube_8 exit=20 secs=329
 cube_7 exit=20 secs=556
 cube_6 exit=20 secs=1789
+cube_4 stopped-by-hand after ~27 CPU-min (to free a core for larger symmetric searches)
+cube_5 stopped-by-hand after ~61 CPU-min (core reassigned to larger symmetric P(2) searches); cubes 0-5 not finished

@@ -1,0 +1,17 @@
+[n17_d2_k4_cyclic17_x2] vars=1573904 clauses=3932071 encode=3.1s
+{
+ "tag": "n17_d2_k4_cyclic17_x2",
+ "n": 17,
+ "d": 2,
+ "k": 4,
+ "group": "cyclic17_x2",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 1573904,
+ "clauses": 3932071,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 900,
+ "solve_s": 16.0,
+ "status": "UNSATISFIABLE"
+}

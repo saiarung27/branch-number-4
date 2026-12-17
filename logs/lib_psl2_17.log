@@ -1,0 +1,17 @@
+[n18_d2_k4_psl2_17] vars=1048768 clauses=2621411 encode=2.8s
+{
+ "tag": "n18_d2_k4_psl2_17",
+ "n": 18,
+ "d": 2,
+ "k": 4,
+ "group": "psl2_17",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 1048768,
+ "clauses": 2621411,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 900,
+ "solve_s": 75.3,
+ "status": "UNSATISFIABLE"
+}

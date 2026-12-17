@@ -1,0 +1,16 @@
+{
+ "tag": "n15_d2_k4_s6_pairs",
+ "n": 15,
+ "d": 2,
+ "k": 4,
+ "group": "s6_pairs",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 327836,
+ "clauses": 819126,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 900,
+ "solve_s": 1.7,
+ "status": "UNSATISFIABLE"
+}

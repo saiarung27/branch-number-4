@@ -1,0 +1,17 @@
+[n13_d2_k4_pg23_39] vars=164072 clauses=409451 encode=0.2s
+{
+ "tag": "n13_d2_k4_pg23_39",
+ "n": 13,
+ "d": 2,
+ "k": 4,
+ "group": "pg23_39",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 164072,
+ "clauses": 409451,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 900,
+ "solve_s": 0.6,
+ "status": "UNSATISFIABLE"
+}

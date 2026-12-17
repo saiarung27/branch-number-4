@@ -47,8 +47,20 @@ restriction; `SATISFIABLE` rows carry a class that was re-checked by `src/check.
 | 12 | 2 | 4 | invariant under `cyclic` | UNSATISFIABLE | 5.4 | 156000 | 388836 |  |
 | 12 | 2 | 4 | invariant under `psl2_11` | UNSATISFIABLE | 0.0 | 8214 | 20466 |  |
 | 12 | 2 | 4 | invariant under `torus3x4` | UNSATISFIABLE | 3.9 | 156000 | 388836 |  |
+| 13 | 2 | 4 | invariant under `agl1_13_order39` | UNSATISFIABLE | 0.8 | 164072 | 409451 |  |
+| 13 | 2 | 4 | invariant under `agl1_13_order52` | UNSATISFIABLE | 0.5 | 114886 | 286616 |  |
 | 13 | 2 | 4 | invariant under `cyclic` | UNSATISFIABLE | 22.7 | 361080 | 900791 |  |
+| 13 | 2 | 4 | invariant under `pg23_39` | UNSATISFIABLE | 0.6 | 164072 | 409451 |  |
 | 14 | 2 | 4 | invariant under `cyclic` | UNSATISFIABLE | 111.3 | 853150 | 2129531 |  |
+| 14 | 2 | 4 | invariant under `psl2_13` | UNSATISFIABLE | 0.3 | 65588 | 163811 |  |
+| 15 | 2 | 4 | invariant under `cyclic15_x2` | UNSATISFIABLE | 2.7 | 655968 | 1638251 |  |
+| 15 | 2 | 4 | invariant under `s6_pairs` | UNSATISFIABLE | 1.7 | 327836 | 819126 |  |
+| 16 | 2 | 4 | invariant under `agl2_4` | UNSATISFIABLE | 11.6 | 131104 | 327666 |  |
+| 16 | 2 | 4 | invariant under `cyclic16_x3` | UNSATISFIABLE | 46.9 | 1705127 | 4259646 |  |
+| 17 | 2 | 4 | invariant under `agl1_17_full` | UNSATISFIABLE | 105.1 | 786954 | 1966036 |  |
+| 17 | 2 | 4 | invariant under `agl1_17_half` | UNSATISFIABLE | 20.3 | 1573904 | 3932071 |  |
+| 17 | 2 | 4 | invariant under `cyclic17_x2` | UNSATISFIABLE | 16.0 | 1573904 | 3932071 |  |
+| 18 | 2 | 4 | invariant under `psl2_17` | UNSATISFIABLE | 75.3 | 1048768 | 2621411 |  |
 | 12 | 3 | 5 | invariant under `cyclic` | SATISFIABLE | 203.7 | 352608 | 879308 | True |
 
 ## Cube-and-conquer: cubes_n9
