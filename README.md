@@ -68,9 +68,9 @@ write-up. Headline:
 | search | result |
 |---|---|
 | all classes on <= 8 points | **none** with VCD <= 2 and TD_min >= 4 (n = 8 is new; Chen–Cheng–Tang report n <= 7 for this case) |
-| all classes on 9 points | cube-and-conquer on deg(0) (`src/cubes.py`); finished cubes listed in `results/SUMMARY.md` |
+| all classes on 9 points | partial: cubes deg(0) = 6..9 UNSAT, cubes 0..5 unfinished (`src/cubes.py`, `logs/cubes_n9/`) |
 | cyclic-invariant classes, n <= 14 | none |
-| classes invariant under 40+ other groups, n <= 12 | none |
+| classes invariant under 40+ other groups, n <= 12, and larger groups up to 18 points (PSL(2,17), AGL(1,17), AGL(4,2), S_6 on pairs, ...) | none |
 
 These are computational evidence that the tight value might be 3, **not** a
 proof: a counterexample could need more points (the VC-3 / RTD-5 example needs
@@ -85,7 +85,7 @@ classes and the tight bound is 3. The 2016 bound of 6 is this argument with 5-pa
 | exploration (`explore/`) | result |
 |---|---|
 | P(2), all classes on <= 8 points | holds (n = 8 via L(2)) |
-| P(2), cyclic classes n <= 14, plus S_5/D_5 on pairs, PSL(2,11), Z_3 x Z_4 | holds |
+| P(2), cyclic classes n <= 14, plus 15 other groups up to 18 points | holds |
 | L(2): a minimum-*size* nonempty 2-part has VCD <= 1 (implies P(2)), n <= 8 | holds; 3- and 4-parts also hold for n <= 7 |
 | same for *inclusion-minimal* k-parts | fails for k <= 4 (small examples), holds for k = 5 on 7 points — so Chen–Cheng–Tang's k = 5 is optimal for that argument |
 | weighted local relaxation of L(2) (z3) | feasible for every number of points, so no finite-projection proof |

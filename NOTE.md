@@ -52,12 +52,12 @@ logs are in this repository (`src/`, `explore/`, `results/`, `logs/`).
 | statement | checked for | result |
 |---|---|---|
 | no class with VCD ≤ 2 and TD_min ≥ 4 (⇔ RTD ≤ 3 for VCD-2 classes) | all classes on ≤ 8 points | holds (n = 8 is new; Chen–Cheng–Tang checked n ≤ 7) |
-| same | all classes on 9 points | see `results/SUMMARY.md` (cube-and-conquer, in progress at time of writing) |
-| same | classes invariant under Z_n, n ≤ 14; under 40+ other permutation groups, n ≤ 12 | holds |
+| same | all classes on 9 points | **partial**: the cubes with deg(0) ∈ {6,7,8,9} are UNSAT (zero concept of maximum degree in the one-inclusion graph); cubes 0–5 were not finished |
+| same | classes invariant under Z_n (n ≤ 14), 40+ other permutation groups (n ≤ 12), and AGL(1,13) subgroups / PG(2,3) collineations (13), PSL(2,13) (14), S_6 on pairs and Z_15⋊Z_4 (15), AGL(4,2) and Z_16⋊Z_4 (16), AGL(1,17) and Z_17⋊Z_8 (17), PSL(2,17) (18) | holds |
 | P(2) | all classes on ≤ 7 points | holds |
 | P(2) | all classes on 8 points | holds (implied by L(2) on 8 points, below) |
 | L(2): a minimum-size nonempty 2-part has VCD ≤ 1 (implies P(2)) | all classes on ≤ 8 points | holds (n = 8: UNSAT, ~25 CPU-min) |
-| P(2) | classes invariant under Z_n, n ≤ 14; S_5 and D_5 on pairs (10 points); PSL(2,11) (12 points); Z_3×Z_4 (12 points) | holds |
+| P(2) | classes invariant under Z_n (n ≤ 14); S_5, D_5 on pairs (10); PSL(2,11), Z_3×Z_4 (12); PG(2,3) collineations, Z_13⋊Z_3 (13); PSL(2,13) (14); S_6 on pairs, Z_15⋊Z_4 (15); AGL(4,2), Z_16⋊Z_4 (16); PSL(2,17) (18) | holds |
 
 **Which part to choose.** Kuhlmann's theorem (VCD 1) and Chen–Cheng–Tang's P(5)
 are proved by taking an *inclusion-minimal* nonempty part and showing it cannot
