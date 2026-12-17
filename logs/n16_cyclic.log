@@ -1,1 +1,2 @@
 [n16_d2_k4_cyclic] vars=4591636 clauses=11468276 encode=10.7s
+# stopped by hand at ~33 CPU-min (timeout 1800 s not reached in wall time); no answer
