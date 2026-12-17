@@ -58,11 +58,24 @@ logs are in this repository (`src/`, `explore/`, `results/`, `logs/`).
 | P(2) | all classes on 8 points | see `logs/small_part_k2_n8.log` |
 | P(2) | classes invariant under Z_n, n ≤ 14; S_5 and D_5 on pairs (10 points); PSL(2,11) (12 points); Z_3×Z_4 (12 points) | holds |
 
-Observation (negative). An *inclusion-minimal* nonempty 2-part of a VCD-2 class
-can shatter a pair: on 4 points, C = {0000, 0100, 0010, 1010, 0001, 1001, 0011,
-0111} with P = C^{{0,1}}_{00} (`explore/minimal_part.py`). So the minimal-part
-argument that proves Kuhlmann's theorem (1-parts, VCD 1) and Chen–Cheng–Tang's
-P(5) does not prove P(2) directly; another choice of part is needed.
+**Which part to choose.** Kuhlmann's theorem (VCD 1) and Chen–Cheng–Tang's P(5)
+are proved by taking an *inclusion-minimal* nonempty part and showing it cannot
+shatter a pair. For VCD 2 this works for 5-parts but not below:
+
+| statement (VCD ≤ 2) | k = 2 | k = 3 | k = 4 | k = 5 |
+|---|---|---|---|---|
+| an inclusion-minimal nonempty k-part has VCD ≤ 1 (`explore/minimal_part.py`) | fails (4 points) | fails (5 points) | fails (6 points) | holds on 7 points (theorem of CCT) |
+| a minimum-**size** nonempty k-part has VCD ≤ 1, "L(k)" (`explore/minsize_part.py`) | holds, n ≤ 7 | holds, n ≤ 7 | holds, n ≤ 7 | (theorem) |
+
+Example for k = 2: C = {0000, 0100, 0010, 1010, 0001, 1001, 0011, 0111} with
+P = C^{{0,1}}_{00}. So the inclusion-minimal argument cannot be pushed below
+k = 5, while the minimum-size choice is consistent with the conjecture
+**L(2) ⇒ P(2) ⇒ RTD ≤ 3**.
+
+A weighted local relaxation of L(2) (project onto s points, keep the part-size
+inequalities and VCD ≤ 2 of the support; `explore/weighted_local.py`, z3) is
+feasible for every s, so L(2) cannot be proved by looking at a bounded number of
+points with multiplicities alone.
 
 ## 4. Validation
 
