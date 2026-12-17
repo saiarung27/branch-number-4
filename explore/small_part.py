@@ -26,13 +26,13 @@ from encode import CNF, perm_concept, restrict  # noqa: E402
 KISSAT = os.environ.get("KISSAT", "/home/claude/tools/kissat")
 
 
-def build(n, k):
+def build(n, k, d=2):
     cnf = CNF()
     N = 1 << n
     x = [cnf.new() for _ in range(N)]
     # VC <= 2
-    for S in itertools.combinations(range(n), 3):
-        zs = [cnf.new() for _ in range(8)]
+    for S in (itertools.combinations(range(n), d + 1) if d is not None else []):
+        zs = [cnf.new() for _ in range(1 << (d + 1))]
         cnf.add(zs)
         for c in range(N):
             cnf.add([-zs[restrict(c, S)], -x[c]])
@@ -71,7 +71,7 @@ def build(n, k):
     return cnf, x
 
 
-def run(n, k, timeout=600):
+def run(n, k, timeout=int(os.environ.get("TIMEOUT", "600"))):
     cnf, x = build(n, k)
     path = f"/tmp/small_part_n{n}_k{k}.cnf"
     cnf.write(path)
