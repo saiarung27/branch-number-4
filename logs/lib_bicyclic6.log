@@ -1,1 +1,17 @@
 [n12_d2_k4_bicyclic6] vars=311996 clauses=777671 encode=0.4s
+{
+ "tag": "n12_d2_k4_bicyclic6",
+ "n": 12,
+ "d": 2,
+ "k": 4,
+ "group": "bicyclic6",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 311996,
+ "clauses": 777671,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 600,
+ "solve_s": 341.4,
+ "status": "UNSATISFIABLE"
+}

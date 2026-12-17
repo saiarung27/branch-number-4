@@ -1,1 +1,17 @@
 [n8_d2_k4_trivial_zero_lex_maxdeg0] vars=35961 clauses=88868 encode=0.0s
+{
+ "tag": "n8_d2_k4_trivial_zero_lex_maxdeg0",
+ "n": 8,
+ "d": 2,
+ "k": 4,
+ "group": "trivial",
+ "zero": true,
+ "lex": true,
+ "max_size": null,
+ "vars": 35961,
+ "clauses": 88868,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 1200,
+ "solve_s": 374.0,
+ "status": "UNSATISFIABLE"
+}
