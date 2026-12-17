@@ -60,3 +60,4 @@ Cubes split on deg(0) (see `src/cubes.py`); kissat exit 20 = UNSAT, 10 = SAT, 0 
 | cube_9 | 20 | 121 |
 | cube_8 | 20 | 329 |
 | cube_7 | 20 | 556 |
+| cube_6 | 20 | 1789 |
