@@ -69,7 +69,7 @@ write-up. Headline:
 |---|---|
 | all classes on <= 8 points | **none** with VCD <= 2 and TD_min >= 4 (n = 8 is new; Chen–Cheng–Tang report n <= 7 for this case) |
 | all classes on 9 points | partial: cubes deg(0) = 6..9 UNSAT, cubes 0..5 unfinished (`src/cubes.py`, `logs/cubes_n9/`) |
-| cyclic-invariant classes, n <= 14 | none |
+| cyclic-invariant classes, n <= 15 | none |
 | classes invariant under 40+ other groups, n <= 12, and larger groups up to 18 points (PSL(2,17), AGL(1,17), AGL(4,2), S_6 on pairs, ...) | none |
 
 These are computational evidence that the tight value might be 3, **not** a
