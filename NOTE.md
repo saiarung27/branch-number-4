@@ -1,0 +1,87 @@
+# The VC-dimension-2 case of the recursive teaching dimension problem: a reduction and a computer search
+
+*Working note, December 2026. Status: **partial**. The open problem is not solved here.*
+
+## 1. Problem
+
+For a finite concept class C ⊆ {0,1}^X, the teaching dimension TD(c, C) of a
+concept c is the size of a smallest set T ⊆ X such that c is the only concept of
+C that agrees with c on T. TD_min(C) is the minimum over c ∈ C. The recursive
+teaching dimension is RTD(C) = max over subclasses C' ⊆ C of TD_min(C')
+(Doliwa, Fan, Simon, Zilles 2014).
+
+Chen, Cheng and Tang (NeurIPS 2016, §4) call the following "the simplest case
+that is still open": give a tight bound on RTD(C) when VCD(C) = 2. The known range
+is
+
+    3 ≤ max{ RTD(C) : VCD(C) = 2 } ≤ 6,
+
+with the lower bound from Warmuth's class (10 concepts on 5 points) and the upper
+bound from their Theorem 3. Three preprints from December 2026 (arXiv 2612.20212,
+2612.21318, 2612.23478) show that RTD is not O(VCD) for large VC dimension; they
+say nothing about VCD = 2.
+
+## 2. A sufficient condition for the tight bound 3
+
+For Y ⊆ X and a pattern b ∈ {0,1}^Y, call C^Y_b = {c ∈ C : c|_Y = b} a
+**|Y|-part** of C.
+
+**P(k).** Every class C with VCD(C) ≤ 2, at least two concepts and at least k
+points has a nonempty k-part of VC dimension ≤ 1.
+
+**Lemma.** If P(k) holds then RTD(C) ≤ k + 1 for every class with VCD(C) ≤ 2.
+
+*Proof.* Let C' ⊆ C with |C'| ≥ 2 (singletons have TD 0; if there are fewer than
+k points, TD_min ≤ k trivially). VCD(C') ≤ 2, so P(k) gives a nonempty k-part
+P = C'^Y_b with VCD(P) ≤ 1. If |P| = 1, Y teaches its concept. Otherwise, by
+Kuhlmann's theorem (every class of VC dimension 1 has a concept with a teaching
+set of size 1), some c ∈ P has a 1-point teaching set T within P; then Y ∪ T
+teaches c within C', because a concept of C' that agrees with c on Y lies in P.
+So TD_min(C') ≤ k + 1 for every subclass. ∎
+
+This is the mechanism of Chen–Cheng–Tang's Lemma 4, which proves P(5) for VCD 2
+by a pigeonhole argument on an inclusion-minimal 5-part (hence RTD ≤ 6).
+**P(2) would give RTD ≤ 3 and, with Warmuth's class, settle the VCD-2 case:
+the tight bound would be 3.**
+
+## 3. Computer results
+
+All searches are SAT instances solved with kissat 4.0.5; encodings, drivers and
+logs are in this repository (`src/`, `explore/`, `results/`, `logs/`).
+
+| statement | checked for | result |
+|---|---|---|
+| no class with VCD ≤ 2 and TD_min ≥ 4 (⇔ RTD ≤ 3 for VCD-2 classes) | all classes on ≤ 8 points | holds (n = 8 is new; Chen–Cheng–Tang checked n ≤ 7) |
+| same | all classes on 9 points | see `results/SUMMARY.md` (cube-and-conquer, in progress at time of writing) |
+| same | classes invariant under Z_n, n ≤ 14; under 40+ other permutation groups, n ≤ 12 | holds |
+| P(2) | all classes on ≤ 7 points | holds |
+| P(2) | all classes on 8 points | see `logs/small_part_k2_n8.log` |
+| P(2) | classes invariant under Z_n, n ≤ 14; S_5 and D_5 on pairs (10 points); PSL(2,11) (12 points); Z_3×Z_4 (12 points) | holds |
+
+Observation (negative). An *inclusion-minimal* nonempty 2-part of a VCD-2 class
+can shatter a pair: on 4 points, C = {0000, 0100, 0010, 1010, 0001, 1001, 0011,
+0111} with P = C^{{0,1}}_{00} (`explore/minimal_part.py`). So the minimal-part
+argument that proves Kuhlmann's theorem (1-parts, VCD 1) and Chen–Cheng–Tang's
+P(5) does not prove P(2) directly; another choice of part is needed.
+
+## 4. Validation
+
+* On 4 points, model counts of the main encoding equal brute-force counts for every
+  d ≤ 3, k ≤ 4, unrestricted and cyclic (`tests/test_encoder.py`).
+* The P(2) encodings reproduce the brute-force facts on 4 points: the only class
+  in which every nonempty 2-part shatters a pair is {0,1}^4 (VC dimension 4)
+  (`tests/test_small_part.py`).
+* The main search rediscovers Warmuth's class (n = 5) and a VCD-3 class with
+  RTD 5 on 12 points (as in Chen–Cheng–Tang), and reproduces their n = 7 UNSAT.
+* Every satisfying assignment is re-checked by an independent brute-force checker.
+* Symmetry breaking (zero concept, lex-leader on transpositions, maximum degree of
+  the zero concept, degree cubes) is argued sound in the code docstrings.
+
+Not yet done: independent checking of the UNSAT answers via DRAT proofs.
+
+## 5. What would finish the problem
+
+* A proof of P(2) (or directly of TD_min ≤ 3 for VCD-2 classes): the answer would
+  be **3**.
+* Or a VCD-2 class with TD_min ≥ 4, which by the table above needs at least 9
+  (possibly 10) points and no rotational symmetry: the answer would then be 4, 5 or 6.
