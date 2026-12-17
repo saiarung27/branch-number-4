@@ -47,6 +47,7 @@ restriction; `SATISFIABLE` rows carry a class that was re-checked by `src/check.
 | 12 | 2 | 4 | invariant under `cyclic` | UNSATISFIABLE | 5.4 | 156000 | 388836 |  |
 | 12 | 2 | 4 | invariant under `psl2_11` | UNSATISFIABLE | 0.0 | 8214 | 20466 |  |
 | 12 | 2 | 4 | invariant under `torus3x4` | UNSATISFIABLE | 3.9 | 156000 | 388836 |  |
+| 12 | 2 | 4 | invariant under `tricyclic4` | UNKNOWN | 1200.0 | 451604 | 1125576 |  |
 | 13 | 2 | 4 | invariant under `agl1_13_order39` | UNSATISFIABLE | 0.8 | 164072 | 409451 |  |
 | 13 | 2 | 4 | invariant under `agl1_13_order52` | UNSATISFIABLE | 0.5 | 114886 | 286616 |  |
 | 13 | 2 | 4 | invariant under `cyclic` | UNSATISFIABLE | 22.7 | 361080 | 900791 |  |

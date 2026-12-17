@@ -1,0 +1,17 @@
+[n12_d2_k4_tricyclic4] vars=451604 clauses=1125576 encode=0.8s
+{
+ "tag": "n12_d2_k4_tricyclic4",
+ "n": 12,
+ "d": 2,
+ "k": 4,
+ "group": "tricyclic4",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 451604,
+ "clauses": 1125576,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 1200,
+ "solve_s": 1200.0,
+ "status": "UNKNOWN"
+}
