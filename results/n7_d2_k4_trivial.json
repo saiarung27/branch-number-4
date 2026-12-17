@@ -1,0 +1,16 @@
+{
+ "tag": "n7_d2_k4_trivial",
+ "n": 7,
+ "d": 2,
+ "k": 4,
+ "group": "trivial",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 9088,
+ "clauses": 21876,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 600,
+ "solve_s": 86.1,
+ "status": "UNSATISFIABLE"
+}

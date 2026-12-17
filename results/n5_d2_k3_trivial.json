@@ -1,0 +1,43 @@
+{
+ "tag": "n5_d2_k3_trivial",
+ "n": 5,
+ "d": 2,
+ "k": 3,
+ "group": "trivial",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 712,
+ "clauses": 1531,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 600,
+ "solve_s": 0.0,
+ "status": "SATISFIABLE",
+ "class": [
+  "10000",
+  "10100",
+  "01100",
+  "01010",
+  "11010",
+  "00001",
+  "01101",
+  "00011",
+  "10111",
+  "11111"
+ ],
+ "check": {
+  "n": 5,
+  "size": 10,
+  "vc_dimension": 2,
+  "td_min": 3,
+  "td_max": 3,
+  "rtd": 3,
+  "rtd_layers": [
+   [
+    3,
+    10
+   ]
+  ]
+ },
+ "verified": true
+}
