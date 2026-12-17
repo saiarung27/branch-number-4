@@ -1,0 +1,16 @@
+{
+ "tag": "n16_d2_k4_torus4x4",
+ "n": 16,
+ "d": 2,
+ "k": 4,
+ "group": "torus4x4",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 4591676,
+ "clauses": 11468276,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 900,
+ "solve_s": 900.1,
+ "status": "UNKNOWN"
+}

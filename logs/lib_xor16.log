@@ -1,1 +1,17 @@
 [n16_d2_k4_xor16] vars=4591856 clauses=11468276 encode=9.3s
+{
+ "tag": "n16_d2_k4_xor16",
+ "n": 16,
+ "d": 2,
+ "k": 4,
+ "group": "xor16",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 4591856,
+ "clauses": 11468276,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 900,
+ "solve_s": 814.8,
+ "status": "UNKNOWN"
+}

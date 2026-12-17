@@ -57,7 +57,7 @@ logs are in this repository (`src/`, `explore/`, `results/`, `logs/`).
 | P(2) | all classes on ≤ 7 points | holds |
 | P(2) | all classes on 8 points | holds (implied by L(2) on 8 points, below) |
 | L(2): a minimum-size nonempty 2-part has VCD ≤ 1 (implies P(2)) | all classes on ≤ 8 points | holds (n = 8: UNSAT, ~25 CPU-min) |
-| P(2) | classes invariant under Z_n (n ≤ 14); S_5, D_5 on pairs (10); PSL(2,11), Z_3×Z_4 (12); Z_13⋊Z_3 (13; the Singer group of PG(2,3) with multiplier 3); PSL(2,13) (14); S_6 on pairs, Z_15⋊Z_4 (15); AGL(4,2), Z_16⋊Z_4 (16); PSL(2,17) (18) | holds |
+| P(2) | classes invariant under Z_n (n ≤ 15); S_5, D_5 on pairs (10); PSL(2,11), Z_3×Z_4 (12); Z_13⋊Z_3 (13; the Singer group of PG(2,3) with multiplier 3); PSL(2,13) (14); S_6 on pairs, Z_15⋊Z_4 (15); AGL(4,2), Z_16⋊Z_4, Z_4×Z_4 (16); PSL(2,17) (18) | holds (Z_2^4 on 16 points: timed out) |
 
 **Which part to choose.** Kuhlmann's theorem (VCD 1) and Chen–Cheng–Tang's P(5)
 are proved by taking an *inclusion-minimal* nonempty part and showing it cannot
