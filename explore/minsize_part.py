@@ -66,11 +66,12 @@ def build(n, k=2, vc=True):
 
 if __name__ == "__main__":
     k = int(sys.argv[2]) if len(sys.argv) > 2 else 2
-    for n in range(k + 2, int(sys.argv[1]) + 1):
+    n0 = int(sys.argv[3]) if len(sys.argv) > 3 else k + 2
+    for n in range(n0, int(sys.argv[1]) + 1):
         cnf, x = build(n, k)
         path = f"/tmp/minsize_part_n{n}_k{k}.cnf"
         cnf.write(path)
-        out = subprocess.run([KISSAT, "-q", "--time=900", path], capture_output=True, text=True).stdout
+        out = subprocess.run([KISSAT, "-q", "--time=" + os.environ.get("TIMEOUT", "900") + "", path], capture_output=True, text=True).stdout
         st = [l[2:] for l in out.splitlines() if l.startswith("s ")]
         model = set()
         for l in out.splitlines():
