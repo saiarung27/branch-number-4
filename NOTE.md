@@ -55,7 +55,8 @@ logs are in this repository (`src/`, `explore/`, `results/`, `logs/`).
 | same | all classes on 9 points | see `results/SUMMARY.md` (cube-and-conquer, in progress at time of writing) |
 | same | classes invariant under Z_n, n ≤ 14; under 40+ other permutation groups, n ≤ 12 | holds |
 | P(2) | all classes on ≤ 7 points | holds |
-| P(2) | all classes on 8 points | see `logs/small_part_k2_n8.log` |
+| P(2) | all classes on 8 points | holds (implied by L(2) on 8 points, below) |
+| L(2): a minimum-size nonempty 2-part has VCD ≤ 1 (implies P(2)) | all classes on ≤ 8 points | holds (n = 8: UNSAT, ~25 CPU-min) |
 | P(2) | classes invariant under Z_n, n ≤ 14; S_5 and D_5 on pairs (10 points); PSL(2,11) (12 points); Z_3×Z_4 (12 points) | holds |
 
 **Which part to choose.** Kuhlmann's theorem (VCD 1) and Chen–Cheng–Tang's P(5)
@@ -65,7 +66,7 @@ shatter a pair. For VCD 2 this works for 5-parts but not below:
 | statement (VCD ≤ 2) | k = 2 | k = 3 | k = 4 | k = 5 |
 |---|---|---|---|---|
 | an inclusion-minimal nonempty k-part has VCD ≤ 1 (`explore/minimal_part.py`) | fails (4 points) | fails (5 points) | fails (6 points) | holds on 7 points (theorem of CCT) |
-| a minimum-**size** nonempty k-part has VCD ≤ 1, "L(k)" (`explore/minsize_part.py`) | holds, n ≤ 7 | holds, n ≤ 7 | holds, n ≤ 7 | (theorem) |
+| a minimum-**size** nonempty k-part has VCD ≤ 1, "L(k)" (`explore/minsize_part.py`) | holds, n ≤ 8 | holds, n ≤ 7 | holds, n ≤ 7 | (theorem) |
 
 Example for k = 2: C = {0000, 0100, 0010, 1010, 0001, 1001, 0011, 0111} with
 P = C^{{0,1}}_{00}. So the inclusion-minimal argument cannot be pushed below

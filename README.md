@@ -84,9 +84,9 @@ classes and the tight bound is 3. The 2016 bound of 6 is this argument with 5-pa
 
 | exploration (`explore/`) | result |
 |---|---|
-| P(2), all classes on <= 7 points | holds |
+| P(2), all classes on <= 8 points | holds (n = 8 via L(2)) |
 | P(2), cyclic classes n <= 14, plus S_5/D_5 on pairs, PSL(2,11), Z_3 x Z_4 | holds |
-| L(2): a minimum-*size* nonempty 2-part has VCD <= 1 (implies P(2)), n <= 7 | holds; also for 3- and 4-parts |
+| L(2): a minimum-*size* nonempty 2-part has VCD <= 1 (implies P(2)), n <= 8 | holds; 3- and 4-parts also hold for n <= 7 |
 | same for *inclusion-minimal* k-parts | fails for k <= 4 (small examples), holds for k = 5 on 7 points — so Chen–Cheng–Tang's k = 5 is optimal for that argument |
 | weighted local relaxation of L(2) (z3) | feasible for every number of points, so no finite-projection proof |
 
