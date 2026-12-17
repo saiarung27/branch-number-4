@@ -1,0 +1,17 @@
+[n11_d2_k4_cyclic] vars=61628 clauses=153376 encode=0.1s
+{
+ "tag": "n11_d2_k4_cyclic",
+ "n": 11,
+ "d": 2,
+ "k": 4,
+ "group": "cyclic",
+ "zero": false,
+ "lex": false,
+ "max_size": null,
+ "vars": 61628,
+ "clauses": 153376,
+ "solver": "kissat 4.0.5",
+ "timeout_s": 1500,
+ "solve_s": 0.7,
+ "status": "UNSATISFIABLE"
+}
