@@ -45,7 +45,18 @@ restriction; `SATISFIABLE` rows carry a class that was re-checked by `src/check.
 | 11 | 2 | 4 | invariant under `cyclic` | UNSATISFIABLE | 0.7 | 61628 | 153376 |  |
 | 12 | 2 | 4 | invariant under `bicyclic6` | UNSATISFIABLE | 341.4 | 311996 | 777671 |  |
 | 12 | 2 | 4 | invariant under `cyclic` | UNSATISFIABLE | 5.4 | 156000 | 388836 |  |
+| 12 | 2 | 4 | invariant under `psl2_11` | UNSATISFIABLE | 0.0 | 8214 | 20466 |  |
 | 12 | 2 | 4 | invariant under `torus3x4` | UNSATISFIABLE | 3.9 | 156000 | 388836 |  |
 | 13 | 2 | 4 | invariant under `cyclic` | UNSATISFIABLE | 22.7 | 361080 | 900791 |  |
 | 14 | 2 | 4 | invariant under `cyclic` | UNSATISFIABLE | 111.3 | 853150 | 2129531 |  |
 | 12 | 3 | 5 | invariant under `cyclic` | SATISFIABLE | 203.7 | 352608 | 879308 | True |
+
+## Cube-and-conquer: cubes_n9
+
+Cubes split on deg(0) (see `src/cubes.py`); kissat exit 20 = UNSAT, 10 = SAT, 0 = unknown.
+
+| cube | kissat exit | wall s |
+|---|---|---|
+| cube_9 | 20 | 121 |
+| cube_8 | 20 | 329 |
+| cube_7 | 20 | 556 |
