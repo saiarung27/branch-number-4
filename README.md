@@ -1,6 +1,6 @@
 # Systematic codes below the Griesmer bound at distance 9 and 10
 
-**Construction and proof for review · two maximal differential branch numbers · Lean 4.19.0, core library only**
+**Construction and proof for review · two maximal differential branch numbers · Lean 4.38.0-rc2, core library only**
 
 **Archived research note.** [Version 1.0.0 on Zenodo](https://doi.org/10.5281/zenodo.25254940), published December 15, 2026 under CC BY 4.0, contains the five-page note and the complete source at commit `67c51d568305b1c6fee2c680742422a9f24c2e1e`. It includes AI-assistance disclosure and makes no priority or peer-review claim. [Citation metadata](CITATION.cff) is provided for reuse. All versions: [10.5281/zenodo.25254939](https://doi.org/10.5281/zenodo.25254939).
 

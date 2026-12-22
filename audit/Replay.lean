@@ -19,14 +19,14 @@ def main : IO Unit := do
     let (data, _) ← readModuleData (← findOLean mod)
     let mut defs : Std.HashMap Name ConstantInfo := {}
     for c in data.constants do
-      if !c.isPartial && !c.isUnsafe && !env.contains c.name then
+      if !c.isPartial && !c.isUnsafe && !env.constants.contains c.name then
         if c.isAxiom then throw (IO.userError s!"local axiom: {c.name}")
         defs := defs.insert c.name c
-    env ← Environment.replay defs env
+    env ← Environment.ofKernelEnv <$> Kernel.Environment.replay defs env.toKernelEnv
     total := total + defs.size
     IO.println s!"Kernel replay: {mod} / {defs.size} declarations"
   for name in #[`Branch.main, `Branch.second_witness, `Branch.inputs_faithful,
       `Branch.rows_equidistant, `Branch.base_words_are_rows, `Branch.bound] do
-    unless env.contains name do
+    unless env.constants.contains name do
       throw (IO.userError s!"missing after replay: {name}")
   IO.println s!"Kernel replay complete: {total} declarations."
