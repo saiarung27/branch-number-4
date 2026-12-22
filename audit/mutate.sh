@@ -6,7 +6,7 @@ bad=0
 run() {
   local expect=$1 desc=$2 edit=$3
   local tmp; tmp=$(mktemp -d)
-  cp -r Branch Branch.lean audit "$tmp/"
+  cp -r Branch Branch.lean audit lean-toolchain "$tmp/"
   (cd "$tmp" && bash -c "$edit")
   mkdir -p "$tmp/out/Branch"
   local ok=1 where=""
