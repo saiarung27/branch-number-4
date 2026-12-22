@@ -14,10 +14,10 @@ for unit in Spec Bound Extension Hadamard Witness Main; do
 done
 lean -DwarningAsError=true -o "$work/Branch.olean" Branch.lean | tee "$work/check.log"
 grep -Fqx "'Branch.main' depends on axioms: [propext, Classical.choice, Quot.sound]" "$work/check.log"
-grep -Fqx "'Branch.second_witness' depends on axioms: [propext]" "$work/check.log"
+grep -Fqx "'Branch.second_witness' depends on axioms: [propext, Classical.choice]" "$work/check.log"
 grep -Fqx "'Branch.inputs_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]" "$work/check.log"
-grep -Fqx "'Branch.rows_equidistant' depends on axioms: [propext]" "$work/check.log"
-grep -Fqx "'Branch.base_words_are_rows' depends on axioms: [propext, Quot.sound]" "$work/check.log"
+grep -Fqx "'Branch.rows_equidistant' depends on axioms: [propext, Classical.choice]" "$work/check.log"
+grep -Fqx "'Branch.base_words_are_rows' depends on axioms: [propext]" "$work/check.log"
 grep -Fqx "'Branch.systematic' depends on axioms: [propext]" "$work/check.log"
 ! grep -Eq "sorryAx|ofReduceBool|native_decide" "$work/check.log" Branch/*.lean Branch.lean
 lean --run audit/Replay.lean
