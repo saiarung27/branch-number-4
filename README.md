@@ -104,3 +104,7 @@ Human review should compare the definitions in [Spec.lean](Branch/Spec.lean) wit
 * A. Meneghetti, *Optimal codes and entropy extractors*, PhD thesis, University of Trento (2017), doi:10.15168/11572_368164.
 * T. L. Alderson, *Length-maximal codes over arbitrary alphabets: structure, distance distributions, and nonexistence*, arXiv:2604.03784.
 * V. I. Levenshtein, *The application of Hadamard matrices to a problem in coding*, Problems of Cybernetics 5 (1964).
+
+## License
+
+The text, diagrams, formal proofs and verification scripts in this repository are licensed under CC BY 4.0, the same license as the archived version on Zenodo. See [LICENSE](LICENSE). Third-party works and tools keep their own licenses.

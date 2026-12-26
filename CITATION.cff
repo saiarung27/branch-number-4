@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Gunuganti
     given-names: Sai Arun
+license: CC-BY-4.0
 version: 1.0.0
 date-released: '2026-12-15'
 doi: 10.5281/zenodo.25254940
